@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Journey For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --cream: #f7eee5;
+  --rose: #d9a49b;
+  --wine: #613c45;
+  --dark: #302126;
+  --muted: #a78b86;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #594047 0%, transparent 65%),
+    linear-gradient(145deg, #241a20, #493038);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "♡";
+  position: fixed;
+  top: 8%;
+  left: 8%;
+  color: #d9a49b18;
+  font-size: 180px;
+  pointer-events: none;
+}
+
+body::after {
+  content: "♡";
+  position: fixed;
+  bottom: 5%;
+  right: 7%;
+  color: #d9a49b15;
+  font-size: 220px;
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.topline {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  margin-bottom: 35px;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(43px, 11vw, 64px);
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 em { color: var(--rose); }
+
+.subtitle {
+  color: #d5bfba;
+  font-size: 14px;
+  line-height: 1.9;
+  font-weight: 300;
+  margin: 22px auto 30px;
+  max-width: 330px;
+}
+
+.heart {
+  font-size: 30px;
+  color: var(--rose);
+  margin: 20px 0;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.main-btn {
+  background: var(--rose);
+  color: #302126;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 36px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 15px;
+}
+
+.main-btn:hover {
+  background: #f0c4b9;
+  transform: translateY(-3px);
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  background: #ffffff12;
+  color: var(--cream);
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  padding: 11px 16px;
+  font-size: 11px;
+  z-index: 5;
+}
+
+.screen {
+  display: none;
+  animation: appear .7s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.progress-area {
+  margin: 0 auto 35px;
+  max-width: 320px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 3px;
+  background: #ffffff20;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--rose);
+  transition: .5s;
+}
+
+.question-number {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--rose);
+  margin-bottom: 15px;
+}
+
+.question {
+  font-size: 38px;
+  line-height: 1.15;
+  margin: 0 auto 18px;
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c6aaa5;
+  margin: 0 auto 28px;
+}
+
+.answer-input {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff0d;
+  border: 1px solid #d9a49b70;
+  color: white;
+  border-radius: 12px;
+  padding: 17px;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+.answer-input:focus {
+  border-color: var(--rose);
+  background: #ffffff12;
+}
+
+.answer-input::placeholder { color: #a88c8c; }
+
+.feedback {
+  min-height: 28px;
+  margin: 17px 0 5px;
+  font-size: 13px;
+  color: var(--rose);
+}
+
+.success-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.footer {
+  font-size: 10px;
+  color: #aa8e8a;
+  letter-spacing: 2px;
+  margin-top: 55px;
+}
+
+.hidden { display: none !important; }
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicButton" onclick="toggleMusic()">
+  ♫ Play music
+</button>
+
+<main class="container">
+
+  <!-- WELCOME -->
+  <section class="screen active" id="welcome">
+    <div class="topline">A LITTLE SOMETHING FOR YOU</div>
+
+    <div class="heart">♡</div>
+
+    <h1>A little <em>journey,</em><br>just for us.</h1>
+
+    <p class="subtitle">
+      Some memories, some secrets, and a little test
+      of how well you know us.
+      <br><br>
+      I've prepared something special for you.
+      But first, you'll have to answer a few questions.
+    </p>
+
+    <button class="main-btn" onclick="startQuiz()">
+      Let's begin, my love ♡
+    </button>
+
+    <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+  </section>
+
+
+  <!-- QUESTIONS -->
+  <section class="screen" id="quiz">
+
+    <div class="topline">A LITTLE TEST OF US</div>
+
+    <div class="progress-area">
+      <div class="progress-text">
+        <span>OUR LITTLE JOURNEY</span>
+        <span id="progressLabel">1 / 1</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="question-number" id="questionNumber">
+      QUESTION 01
+    </div>
+
+    <h2 class="question" id="questionText">
+      What's that special word you always hear from me?
+    </h2>
+
+    <p class="hint" id="questionHint">
+      You know... that little word that's uniquely ours. ♡
+    </p>
+
+    <input
+      class="answer-input"
+      id="answer"
+      type="text"
+      placeholder="Type your answer here..."
+      autocomplete="off"
+    >
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="main-btn" onclick="checkAnswer()">
+      That's my answer ♡
+    </button>
+
+    <div class="footer">THINK WITH YOUR HEART</div>
+  </section>
+
+
+  <!-- SUCCESS -->
+  <section class="screen" id="success">
+
+    <div class="success-icon">♡</div>
+
+    <div class="topline">YOU GOT IT RIGHT</div>
+
+    <h1>Of course <em>you know.</em></h1>
+
+    <p class="subtitle">
+      I knew you'd remember.
+      <br>
+      But that was only the beginning...
+      <br><br>
+      There's more waiting for you, my love.
+    </p>
+
+    <div class="heart">♥</div>
+
+    <p class="hint">To be continued... ♡</p>
+
+  </section>
+
+</main>
+
+<script>
+
+// ===================================
+// YOUR PRIVATE ANSWERS GO HERE
+// Add all the special words you use.
+// ===================================
+
+const acceptedAnswers = [
+  "YOUR_FIRST_SPECIAL_WORD",
+  "YOUR_SECOND_SPECIAL_WORD",
+  "YOUR_THIRD_SPECIAL_WORD"
+];
+
+// Change these messages whenever you like.
+
+const wrongMessages = [
+  "Hmm... that's not it, sweetheart. Try again ♡",
+  "I know you know this one! Think a little more.",
+  "Not quite, my love. You can do it!",
+  "I'll give you another chance. Take your time ♡"
+];
+
+let wrongCount = 0;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz() {
+  showScreen('quiz');
+  document.getElementById('answer').focus();
+}
+
+function checkAnswer() {
+  const input = document.getElementById('answer');
+  const answer = input.value.trim().toLowerCase();
+
+  const correct = acceptedAnswers.some(word =>
+    word.toLowerCase() === answer
+  );
+
+  const feedback = document.getElementById('feedback');
+
+  if (!answer) {
+    feedback.textContent = "Come on, give it a try ♡";
+    return;
+  }
+
+  if (correct) {
+    feedback.textContent = "That's my girl! ♡";
+    setTimeout(() => showScreen('success'), 900);
+  } else {
+    feedback.textContent =
+      wrongMessages[wrongCount % wrongMessages.length];
+    wrongCount++;
+    input.value = "";
+    input.focus();
+  }
+}
+
+// Press Enter to submit the answer.
+
+document.getElementById('answer').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkAnswer();
+});
+
+// Background music.
+
+async function toggleMusic() {
+  const music = document.getElementById('music');
+  const button = document.getElementById('musicButton');
+
+  if (music.paused) {
+    try {
+      await music.play();
+      button.textContent = "♫ Pause music";
+    } catch (error) {
+      button.textContent = "Music unavailable";
+    }
+  } else {
+    music.pause();
+    button.textContent = "♫ Play music";
+  }
+}
+
+</script>
+
+</body>
+</html>

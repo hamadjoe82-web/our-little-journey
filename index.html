@@ -1,14 +1,14 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Journey For You ♡</title>
+<title>رحلة صغيرة لنا ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
-
 :root {
   --cream: #f7eee5;
   --rose: #d9a49b;
@@ -26,7 +26,7 @@ body {
     radial-gradient(ellipse at top, #594047 0%, transparent 65%),
     linear-gradient(145deg, #241a20, #493038);
   color: var(--cream);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Cairo', sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -38,7 +38,7 @@ body::before {
   content: "♡";
   position: fixed;
   top: 8%;
-  left: 8%;
+  right: 8%;
   color: #d9a49b18;
   font-size: 180px;
   pointer-events: none;
@@ -48,7 +48,7 @@ body::after {
   content: "♡";
   position: fixed;
   bottom: 5%;
-  right: 7%;
+  left: 7%;
   color: #d9a49b15;
   font-size: 220px;
   pointer-events: none;
@@ -63,32 +63,35 @@ body::after {
 }
 
 .topline {
-  font-size: 10px;
-  letter-spacing: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
   color: var(--rose);
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 h1, h2 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Amiri', serif;
   font-weight: 400;
 }
 
 h1 {
   font-size: clamp(43px, 11vw, 64px);
-  line-height: 1.05;
+  line-height: 1.35;
   margin: 0;
 }
 
-h1 em { color: var(--rose); }
+h1 em {
+  color: var(--rose);
+  font-style: normal;
+}
 
 .subtitle {
   color: #d5bfba;
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 2.2;
   font-weight: 300;
   margin: 22px auto 30px;
-  max-width: 330px;
+  max-width: 350px;
 }
 
 .heart {
@@ -104,7 +107,7 @@ h1 em { color: var(--rose); }
 }
 
 button {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Cairo', sans-serif;
   cursor: pointer;
   transition: .3s;
 }
@@ -114,9 +117,8 @@ button {
   color: #302126;
   border: none;
   border-radius: 40px;
-  padding: 16px 36px;
+  padding: 13px 32px;
   font-size: 13px;
-  letter-spacing: 1px;
   margin-top: 15px;
 }
 
@@ -128,12 +130,12 @@ button {
 .music-btn {
   position: fixed;
   bottom: 22px;
-  right: 20px;
+  left: 20px;
   background: #ffffff12;
   color: var(--cream);
   border: 1px solid #ffffff30;
   border-radius: 30px;
-  padding: 11px 16px;
+  padding: 9px 16px;
   font-size: 11px;
   z-index: 5;
 }
@@ -159,7 +161,6 @@ button {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  letter-spacing: 1px;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -180,34 +181,34 @@ button {
 
 .question-number {
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   color: var(--rose);
   margin-bottom: 15px;
 }
 
 .question {
-  font-size: 38px;
-  line-height: 1.15;
+  font-size: 34px;
+  line-height: 1.6;
   margin: 0 auto 18px;
 }
 
 .hint {
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 2;
   color: #c6aaa5;
-  margin: 0 auto 28px;
+  margin: 0 auto 25px;
 }
 
 .answer-input {
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
   background: #ffffff0d;
   border: 1px solid #d9a49b70;
   color: white;
   border-radius: 12px;
-  padding: 17px;
+  padding: 16px;
   outline: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Cairo', sans-serif;
   font-size: 14px;
   text-align: center;
 }
@@ -217,13 +218,16 @@ button {
   background: #ffffff12;
 }
 
-.answer-input::placeholder { color: #a88c8c; }
+.answer-input::placeholder {
+  color: #a88c8c;
+}
 
 .feedback {
-  min-height: 28px;
-  margin: 17px 0 5px;
+  min-height: 35px;
+  margin: 15px 0 5px;
   font-size: 13px;
   color: var(--rose);
+  line-height: 1.8;
 }
 
 .success-icon {
@@ -234,11 +238,9 @@ button {
 .footer {
   font-size: 10px;
   color: #aa8e8a;
-  letter-spacing: 2px;
-  margin-top: 55px;
+  letter-spacing: 1px;
+  margin-top: 50px;
 }
-
-.hidden { display: none !important; }
 
 </style>
 </head>
@@ -250,192 +252,309 @@ button {
 </audio>
 
 <button class="music-btn" id="musicButton" onclick="toggleMusic()">
-  ♫ Play music
+  ♫ تشغيل الموسيقى
 </button>
 
 <main class="container">
 
-  <!-- WELCOME -->
+  <!-- شاشة الترحيب -->
+
   <section class="screen active" id="welcome">
-    <div class="topline">A LITTLE SOMETHING FOR YOU</div>
+
+    <div class="topline">شيء صغير صنعته لأجلك</div>
 
     <div class="heart">♡</div>
 
-    <h1>A little <em>journey,</em><br>just for us.</h1>
+    <h1>
+      رحلة صغيرة<br>
+      <em>لنا وحدنا...</em>
+    </h1>
 
     <p class="subtitle">
-      Some memories, some secrets, and a little test
-      of how well you know us.
+      بعض الذكريات، وبعض الأسرار،
+      واختبار صغير لمدى معرفتك بنا.
       <br><br>
-      I've prepared something special for you.
-      But first, you'll have to answer a few questions.
+      أعددت لك شيئاً مميزاً...
+      لكن قبل أن تصلي إليه،
+      عليكِ الإجابة عن بعض الأسئلة.
     </p>
 
     <button class="main-btn" onclick="startQuiz()">
-      Let's begin, my love ♡
+      لنبدأ يا حبيبتي ♡
     </button>
 
-    <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+    <div class="footer">صُنع بكل حب · لأجلك وحدك</div>
+
   </section>
 
 
-  <!-- QUESTIONS -->
+  <!-- السؤال الأول -->
+
   <section class="screen" id="quiz">
 
-    <div class="topline">A LITTLE TEST OF US</div>
+    <div class="topline">اختبار صغير عنّا</div>
 
     <div class="progress-area">
+
       <div class="progress-text">
-        <span>OUR LITTLE JOURNEY</span>
-        <span id="progressLabel">1 / 1</span>
+        <span>رحلتنا الصغيرة</span>
+        <span>السؤال ١</span>
       </div>
+
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
+
     </div>
 
-    <div class="question-number" id="questionNumber">
-      QUESTION 01
-    </div>
+    <div class="question-number">السؤال الأول ♡</div>
 
-    <h2 class="question" id="questionText">
-      What's that special word you always hear from me?
+    <h2 class="question">
+      ما هي الكلمات المميزة التي أناديكِ بها دائماً؟
     </h2>
 
-    <p class="hint" id="questionHint">
-      You know... that little word that's uniquely ours. ♡
+    <p class="hint">
+      اكتبي كلمتين على الأقل من الكلمات التي تسمعينها مني...
+      أعتقد أنكِ تعرفينها جيداً ♡
     </p>
 
     <input
       class="answer-input"
       id="answer"
       type="text"
-      placeholder="Type your answer here..."
+      placeholder="اكتبي إجابتكِ هنا..."
       autocomplete="off"
     >
 
     <div class="feedback" id="feedback"></div>
 
     <button class="main-btn" onclick="checkAnswer()">
-      That's my answer ♡
+      هذه إجابتي ♡
     </button>
 
-    <div class="footer">THINK WITH YOUR HEART</div>
+    <div class="footer">فكّري بقلبكِ</div>
+
   </section>
 
 
-  <!-- SUCCESS -->
+  <!-- الإجابة الصحيحة -->
+
   <section class="screen" id="success">
 
     <div class="success-icon">♡</div>
 
-    <div class="topline">YOU GOT IT RIGHT</div>
+    <div class="topline">أحسنتِ يا حبيبتي</div>
 
-    <h1>Of course <em>you know.</em></h1>
+    <h1>
+      طبعاً <em>تتذكرين!</em>
+    </h1>
 
     <p class="subtitle">
-      I knew you'd remember.
-      <br>
-      But that was only the beginning...
+      كنت أعلم أنكِ ستعرفينها.
       <br><br>
-      There's more waiting for you, my love.
+      لكنها كانت مجرد البداية...
+      <br>
+      ما زال هناك الكثير بانتظاركِ.
     </p>
 
     <div class="heart">♥</div>
 
-    <p class="hint">To be continued... ♡</p>
+    <p class="hint">يتبع... ♡</p>
 
   </section>
 
 </main>
 
+
 <script>
 
-// ===================================
-// YOUR PRIVATE ANSWERS GO HERE
-// Add all the special words you use.
-// ===================================
+// ============================================
+// الكلمات الصحيحة
+// ضعي كلماتك هنا، كل كلمة بين علامتي تنصيص.
+// افصلي بينها بفاصلة.
+// ============================================
 
 const acceptedAnswers = [
-  "YOUR_FIRST_SPECIAL_WORD",
-  "YOUR_SECOND_SPECIAL_WORD",
-  "YOUR_THIRD_SPECIAL_WORD"
+
+  "اكتبي الكلمة الأولى هنا",
+
+  "اكتبي الكلمة الثانية هنا",
+
+  "اكتبي الكلمة الثالثة هنا",
+
+  "اكتبي الكلمة الرابعة هنا"
+
 ];
 
-// Change these messages whenever you like.
+
+// رسائل تظهر عندما تكون الإجابة غير صحيحة
 
 const wrongMessages = [
-  "Hmm... that's not it, sweetheart. Try again ♡",
-  "I know you know this one! Think a little more.",
-  "Not quite, my love. You can do it!",
-  "I'll give you another chance. Take your time ♡"
+  "هممم... ليست هذه، حاولي مرة أخرى يا حبيبتي ♡",
+  "أعرف أنكِ تعرفينها، فكّري قليلاً!",
+  "ليس تماماً يا روحي، أعطيكِ فرصة أخرى.",
+  "اقتربتِ... أو ربما لا! حاولي مجدداً ♡",
+  "لن أستسلم حتى تتذكريها!"
 ];
 
 let wrongCount = 0;
 
+
+// إظهار شاشة معينة
+
 function showScreen(id) {
+
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('active');
   });
 
   document.getElementById(id).classList.add('active');
+
 }
+
+
+// بدء الاختبار
 
 function startQuiz() {
+
   showScreen('quiz');
+
   document.getElementById('answer').focus();
+
 }
 
-function checkAnswer() {
-  const input = document.getElementById('answer');
-  const answer = input.value.trim().toLowerCase();
 
-  const correct = acceptedAnswers.some(word =>
-    word.toLowerCase() === answer
-  );
+// تنظيف النص العربي للمقارنة
+
+function normalizeArabic(text) {
+
+  return text
+    .normalize("NFC")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/\u0640/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+}
+
+
+// تقسيم الإجابة إلى كلمات أو عبارات
+
+function splitAnswers(text) {
+
+  return text
+    .split(/[,،]+|\.{1,}|…+|\s+و\s+/)
+    .map(part => normalizeArabic(part))
+    .filter(part => part.length > 0);
+
+}
+
+
+// التحقق من الإجابة
+
+function checkAnswer() {
+
+  const input = document.getElementById('answer');
 
   const feedback = document.getElementById('feedback');
 
-  if (!answer) {
-    feedback.textContent = "Come on, give it a try ♡";
+  const userAnswers = splitAnswers(input.value);
+
+  if (userAnswers.length < 2) {
+
+    feedback.textContent =
+      "أحتاج إلى كلمتين على الأقل يا حبيبتي ♡";
+
     return;
+
   }
 
-  if (correct) {
-    feedback.textContent = "That's my girl! ♡";
-    setTimeout(() => showScreen('success'), 900);
+
+  // تحويل الكلمات الصحيحة إلى صيغة موحدة
+
+  const correctAnswers = acceptedAnswers
+    .map(word => normalizeArabic(word))
+    .filter(word =>
+      word.length > 0 &&
+      !word.startsWith("اكتبي الكلمة")
+    );
+
+
+  // التأكد من أن كلمتين مختلفتين على الأقل صحيحتان
+
+  const correctFound = new Set(
+    userAnswers.filter(answer =>
+      correctAnswers.includes(answer)
+    )
+  );
+
+  if (correctFound.size >= 2) {
+
+    feedback.textContent = "هذه هي! أحبكِ ♡";
+
+    document.getElementById('progressFill').style.width = "100%";
+
+    setTimeout(() => {
+      showScreen('success');
+    }, 1000);
+
   } else {
+
     feedback.textContent =
       wrongMessages[wrongCount % wrongMessages.length];
+
     wrongCount++;
+
     input.value = "";
     input.focus();
+
   }
+
 }
 
-// Press Enter to submit the answer.
+
+// الضغط على Enter لإرسال الإجابة
 
 document.getElementById('answer').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkAnswer();
+
+  if (e.key === 'Enter') {
+    checkAnswer();
+  }
+
 });
 
-// Background music.
+
+// تشغيل وإيقاف الموسيقى
 
 async function toggleMusic() {
+
   const music = document.getElementById('music');
+
   const button = document.getElementById('musicButton');
 
   if (music.paused) {
+
     try {
+
       await music.play();
-      button.textContent = "♫ Pause music";
+
+      button.textContent = "♫ إيقاف الموسيقى";
+
     } catch (error) {
-      button.textContent = "Music unavailable";
+
+      button.textContent = "تعذر تشغيل الموسيقى";
+
     }
+
   } else {
+
     music.pause();
-    button.textContent = "♫ Play music";
+
+    button.textContent = "♫ تشغيل الموسيقى";
+
   }
+
 }
 
 </script>
